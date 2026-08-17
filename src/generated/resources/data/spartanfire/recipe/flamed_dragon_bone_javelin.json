@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "spartan_weaponry_unofficial:type_disabled",
+      "disabled": [
+        "javelin"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "group": "spartan_weaponry_unofficial:javelin",
+  "ingredients": [
+    {
+      "item": "spartanfire:dragon_bone_javelin"
+    },
+    {
+      "item": "iceandfire:fire_dragon_blood"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "spartanfire:flamed_dragon_bone_javelin"
+  }
+}

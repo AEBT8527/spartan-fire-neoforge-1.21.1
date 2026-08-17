@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "spartan_weaponry_unofficial:type_disabled",
+      "disabled": [
+        "longsword"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "group": "spartan_weaponry_unofficial:longsword",
+  "ingredients": [
+    {
+      "item": "spartanfire:dragon_bone_longsword"
+    },
+    {
+      "item": "iceandfire:lightning_dragon_blood"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "spartanfire:lightning_dragon_bone_longsword"
+  }
+}

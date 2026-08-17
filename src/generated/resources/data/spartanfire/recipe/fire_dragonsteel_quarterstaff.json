@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "spartan_weaponry_unofficial:quarterstaff",
+  "key": {
+    "#": {
+      "tag": "c:ingots/fire_dragonsteel"
+    },
+    "/": {
+      "item": "spartanfire:witherbone_pole"
+    }
+  },
+  "pattern": [
+    "  #",
+    " / ",
+    "#  "
+  ],
+  "result": {
+    "count": 1,
+    "id": "spartanfire:fire_dragonsteel_quarterstaff"
+  }
+}

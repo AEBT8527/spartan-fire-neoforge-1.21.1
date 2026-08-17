@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "spartan_weaponry_unofficial:glaive",
+  "key": {
+    "#": {
+      "tag": "c:ingots/lightning_dragonsteel"
+    },
+    "/": {
+      "item": "spartanfire:witherbone_pole"
+    }
+  },
+  "pattern": [
+    " #",
+    " #",
+    " /"
+  ],
+  "result": {
+    "count": 1,
+    "id": "spartanfire:lightning_dragonsteel_glaive"
+  }
+}

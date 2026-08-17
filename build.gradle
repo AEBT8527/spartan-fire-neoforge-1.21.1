@@ -1,0 +1,106 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+
+version = project.mod_version
+group = project.mod_group_id
+
+base {
+    archivesName = project.mod_id
+}
+
+repositories {
+    mavenCentral()
+    flatDir { dirs 'libs' }
+}
+
+// Everything datagen writes - models, recipes, item tags, the per-material weapon-trait tags -
+// lives here and has to ship in the jar, otherwise the mod loads with no models and Spartan
+// Weaponry logs "Weapon Trait tag ... couldn't be found" for every material.
+sourceSets.main.resources.srcDir 'src/generated/resources'
+
+
+neoForge {
+    version = project.neoforge_version
+
+    runs {
+        client {
+            client()
+        }
+        server {
+            server()
+        }
+        data {
+            data()
+            programArguments.addAll '--mod', 'spartanfire', '--all',
+                    '--output', file('src/generated/resources/').getAbsolutePath(),
+                    '--existing', file('src/main/resources/').getAbsolutePath()
+        }
+    }
+
+    mods {
+        spartanfire {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    // None of these are on a maven the way this port needs them: Spartan Weaponry has no official
+    // 1.21.1 build (this is Mai_xiyu's fork), Spartan Toolkit is our own port, and Ice and Fire is
+    // the Community Edition fork. Depend on vendored files so a rename in the user's mods folder
+    // cannot break the build.
+    compileOnly files('libs/spartan_weaponry_unofficial-1.2.2-1.21.1.jar')
+    compileOnly files('libs/spartantoolkit-1.21.1-1.6.1-unofficial.jar')
+    compileOnly files('libs/iceandfire-2.0.jar')
+    compileOnly files('libs/citadel-1.21.1-2.7.6.jar')
+
+    compileOnly "io.github.llamalad7:mixinextras-common:0.4.1"
+    annotationProcessor "io.github.llamalad7:mixinextras-common:0.4.1"
+}
+
+def targetJavaVersion = 21
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(targetJavaVersion)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = "UTF-8"
+    options.release = targetJavaVersion
+    options.compilerArgs += ['-Xmaxerrs', '100000', '-Xmaxwarns', '10']
+}
+
+tasks.named('processResources', ProcessResources).configure {
+    def replaceProperties = [
+            minecraft_version_range: minecraft_version_range,
+            neo_version_range      : neoforge_version_range,
+            loader_version_range   : loader_version_range,
+            mod_id                 : mod_id,
+            mod_name               : mod_name,
+            mod_license            : mod_license,
+            mod_version            : mod_version,
+            mod_authors            : mod_authors,
+            mod_description        : mod_description,
+            mod_credits            : mod_credits,
+            pack_format_number     : pack_format_number,
+    ]
+    inputs.properties replaceProperties
+    filesMatching(['META-INF/neoforge.mods.toml']) {
+        expand replaceProperties
+    }
+}
+
+jar {
+    manifest {
+        attributes([
+                "Specification-Title"     : project.mod_id,
+                "Specification-Vendor"    : project.mod_authors,
+                "Specification-Version"   : "1",
+                "Implementation-Title"    : project.name,
+                "Implementation-Version"  : project.version,
+                "Implementation-Vendor"   : project.mod_authors
+        ])
+    }
+}

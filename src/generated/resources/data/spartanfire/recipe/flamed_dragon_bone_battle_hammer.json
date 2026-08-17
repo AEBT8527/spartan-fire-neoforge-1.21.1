@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "spartan_weaponry_unofficial:type_disabled",
+      "disabled": [
+        "battle_hammer"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "group": "spartan_weaponry_unofficial:battle_hammer",
+  "ingredients": [
+    {
+      "item": "spartanfire:dragon_bone_battle_hammer"
+    },
+    {
+      "item": "iceandfire:fire_dragon_blood"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "spartanfire:flamed_dragon_bone_battle_hammer"
+  }
+}

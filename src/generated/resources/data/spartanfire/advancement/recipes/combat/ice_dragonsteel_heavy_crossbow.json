@@ -1,0 +1,40 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "spartan_weaponry_unofficial:type_disabled",
+      "disabled": [
+        "heavy_crossbow"
+      ]
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_ice_dragonsteel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:ingots/ice_dragonsteel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "spartanfire:ice_dragonsteel_heavy_crossbow"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_ice_dragonsteel"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "spartanfire:ice_dragonsteel_heavy_crossbow"
+    ]
+  }
+}

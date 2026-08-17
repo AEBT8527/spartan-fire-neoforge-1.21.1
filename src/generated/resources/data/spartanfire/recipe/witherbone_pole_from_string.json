@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "spartanfire:witherbone_pole",
+  "key": {
+    "#": {
+      "tag": "c:strings"
+    },
+    "|": {
+      "tag": "c:bones/wither"
+    }
+  },
+  "pattern": [
+    "| ",
+    "|#",
+    "| "
+  ],
+  "result": {
+    "count": 1,
+    "id": "spartanfire:witherbone_pole"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "spartan_weaponry_unofficial:type_disabled",
+      "disabled": [
+        "flanged_mace"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "group": "spartan_weaponry_unofficial:flanged_mace",
+  "ingredients": [
+    {
+      "item": "spartanfire:dragon_bone_flanged_mace"
+    },
+    {
+      "item": "iceandfire:ice_dragon_blood"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "spartanfire:iced_dragon_bone_flanged_mace"
+  }
+}

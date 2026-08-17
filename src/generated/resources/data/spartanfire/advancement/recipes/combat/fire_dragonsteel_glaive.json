@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_fire_dragonsteel": {
+      "conditions": {
+        "items": [
+          {
+            "items": "#c:ingots/fire_dragonsteel"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "spartanfire:fire_dragonsteel_glaive"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_fire_dragonsteel"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "spartanfire:fire_dragonsteel_glaive"
+    ]
+  }
+}
